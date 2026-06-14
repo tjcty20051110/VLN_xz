@@ -1,0 +1,29 @@
+{
+  "waypoints": {
+    "green": {
+      "name": "Start",
+      "grid_pos": [1, 1],
+      "color": [0, 1, 0]
+    },
+    "red": {
+      "name": "Goal",
+      "grid_pos": [8, 8],
+      "color": [1, 0, 0]
+    },
+    "blue": {
+      "name": "Blue",
+      "grid_pos": [1, 5],
+      "color": [0, 0, 0]
+    },
+    "orange": {
+      "name": "Orange",
+      "grid_pos": [5, 1],
+      "color": [1, 0.5, 0]
+    },
+    "purple": {
+      "name": "Purple",
+      "grid_pos": [3, 6],
+      "color": [0.5, 0, 1]
+    }
+  }
+}

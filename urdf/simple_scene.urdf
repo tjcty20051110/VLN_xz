@@ -1,0 +1,88 @@
+<?xml version="1.0" ?>
+<robot name="simple_scene">
+
+  <link name="red_box_0">
+    <visual>
+      <origin xyz="1.0 0.0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.15 0.15 0.3"/></geometry>
+      <material name="">
+        <color rgba="1.0 0.0 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0 0.0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.06"/></geometry>
+    </collision>
+  </link>
+
+  <link name="yellow_sphere_1">
+    <visual>
+      <origin xyz="1.5 0.5 0.1" rpy="0 0 0"/>
+      <geometry><sphere radius="0.1"/></geometry>
+      <material name="">
+        <color rgba="1.0 1.0 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.5 0.5 0.1" rpy="0 0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+
+  <link name="blue_box_2">
+    <visual>
+      <origin xyz="2.0 0.5 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.15 0.15 0.3"/></geometry>
+      <material name="">
+        <color rgba="0.0 0.0 1.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.0 0.5 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.06"/></geometry>
+    </collision>
+  </link>
+
+  <link name="green_box_3">
+    <visual>
+      <origin xyz="1.5 -0.5 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 0.25"/></geometry>
+      <material name="">
+        <color rgba="0.0 1.0 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.5 -0.5 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.024 0.05"/></geometry>
+    </collision>
+  </link>
+
+  <link name="purple_cylinder_4">
+    <visual>
+      <origin xyz="2.0 -0.3 0.15" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.08" length="0.3"/></geometry>
+      <material name="">
+        <color rgba="0.6 0.0 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.0 -0.3 0.15" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.016" length="0.06"/></geometry>
+    </collision>
+  </link>
+
+  <link name="orange_box_5">
+    <visual>
+      <origin xyz="2.5 0.0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.2 0.1 0.2"/></geometry>
+      <material name="">
+        <color rgba="1.0 0.5 0.0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.5 0.0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.02 0.04"/></geometry>
+    </collision>
+  </link>
+
+</robot>

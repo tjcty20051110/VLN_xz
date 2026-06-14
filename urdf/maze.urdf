@@ -1,0 +1,1485 @@
+<?xml version="1.0"?>
+<robot name="maze">
+
+  <material name="ground_grey">
+    <color rgba="0.8 0.8 0.8 1.0"/>
+  </material>
+  <material name="wall_brown">
+    <color rgba="0.4 0.3 0.2 1.0"/>
+  </material>
+  <material name="start_green">
+    <color rgba="0.0 1.0 0.0 0.8"/>
+  </material>
+  <material name="goal_red">
+    <color rgba="1.0 0.0 0.0 0.8"/>
+  </material>
+  <material name="waypoint_blue">
+    <color rgba="0.0 0.0 1.0 0.8"/>
+  </material>
+  <material name="waypoint_orange">
+    <color rgba="1.0 0.5 0.0 0.8"/>
+  </material>
+  <material name="waypoint_purple">
+    <color rgba="0.5 0.0 1.0 0.8"/>
+  </material>
+
+  <!-- 地面 -->
+  <link name="ground">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.005" rpy="0 0 0"/>
+      <geometry>
+        <box size="5.0 5.0 0.01"/>
+      </geometry>
+      <material name="ground_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.005" rpy="0 0 0"/>
+      <geometry>
+        <box size="5.0 5.0 0.01"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wall_0_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_0"/>
+    <origin xyz="-1.800000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_1_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_1"/>
+    <origin xyz="-1.400000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_2"/>
+    <origin xyz="-1.000000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_3_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_3"/>
+    <origin xyz="-0.600000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_4"/>
+    <origin xyz="-0.200000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_5"/>
+    <origin xyz="0.200000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_6_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_6"/>
+    <origin xyz="0.600000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_7"/>
+    <origin xyz="1.000000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_8_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_8"/>
+    <origin xyz="1.400000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_0_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_0_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_0_9"/>
+    <origin xyz="1.800000 1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_1_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_1_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_1_0"/>
+    <origin xyz="-1.800000 1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_1_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_1_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_1_9"/>
+    <origin xyz="1.800000 1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_0"/>
+    <origin xyz="-1.800000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_2"/>
+    <origin xyz="-1.000000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_3_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_3"/>
+    <origin xyz="-0.600000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_5"/>
+    <origin xyz="0.200000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_6_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_6"/>
+    <origin xyz="0.600000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_7"/>
+    <origin xyz="1.000000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_2_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_2_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_2_9"/>
+    <origin xyz="1.800000 1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_3_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_3_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_3_0"/>
+    <origin xyz="-1.800000 0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_3_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_3_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_3_2"/>
+    <origin xyz="-1.000000 0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_3_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_3_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_3_7"/>
+    <origin xyz="1.000000 0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_3_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_3_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_3_9"/>
+    <origin xyz="1.800000 0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_0"/>
+    <origin xyz="-1.800000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_2"/>
+    <origin xyz="-1.000000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_4"/>
+    <origin xyz="-0.200000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_5"/>
+    <origin xyz="0.200000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_7"/>
+    <origin xyz="1.000000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_4_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_4_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_4_9"/>
+    <origin xyz="1.800000 0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_5_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_5_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_5_0"/>
+    <origin xyz="-1.800000 -0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_5_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_5_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_5_2"/>
+    <origin xyz="-1.000000 -0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_5_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_5_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_5_4"/>
+    <origin xyz="-0.200000 -0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_5_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_5_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_5_7"/>
+    <origin xyz="1.000000 -0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_5_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_5_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_5_9"/>
+    <origin xyz="1.800000 -0.200000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_0"/>
+    <origin xyz="-1.800000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_2"/>
+    <origin xyz="-1.000000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_4"/>
+    <origin xyz="-0.200000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_5"/>
+    <origin xyz="0.200000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_6_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_6"/>
+    <origin xyz="0.600000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_7"/>
+    <origin xyz="1.000000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_6_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_6_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_6_9"/>
+    <origin xyz="1.800000 -0.600000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_7_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_7_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_7_0"/>
+    <origin xyz="-1.800000 -1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_7_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_7_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_7_9"/>
+    <origin xyz="1.800000 -1.000000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_0"/>
+    <origin xyz="-1.800000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_2"/>
+    <origin xyz="-1.000000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_3_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_3"/>
+    <origin xyz="-0.600000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_4"/>
+    <origin xyz="-0.200000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_5"/>
+    <origin xyz="0.200000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_6_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_6"/>
+    <origin xyz="0.600000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_7"/>
+    <origin xyz="1.000000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_8_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_8_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_8_9"/>
+    <origin xyz="1.800000 -1.400000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_0_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_0"/>
+    <origin xyz="-1.800000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_1_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_1"/>
+    <origin xyz="-1.400000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_2_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_2"/>
+    <origin xyz="-1.000000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_3_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_3"/>
+    <origin xyz="-0.600000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_4_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_4"/>
+    <origin xyz="-0.200000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_5_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_5"/>
+    <origin xyz="0.200000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_6_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_6"/>
+    <origin xyz="0.600000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_7_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_7"/>
+    <origin xyz="1.000000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_8_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_8"/>
+    <origin xyz="1.400000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="wall_9_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+      <material name="wall_brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.400000 0.400000 0.3"/></geometry>
+    </collision>
+  </link>
+  <joint name="wall_9_9_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="wall_9_9"/>
+    <origin xyz="1.800000 -1.800000 0.150000" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Start 标记 - 纯视觉地标，无碰撞 -->
+  <link name="green_marker">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.100000" length="0.01"/></geometry>
+      <material name="start_green"/>
+    </visual>
+  </link>
+  <joint name="green_marker_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="green_marker"/>
+    <origin xyz="-1.400000 1.400000 0.005" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Goal 标记 - 纯视觉地标，无碰撞 -->
+  <link name="red_marker">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.100000" length="0.01"/></geometry>
+      <material name="goal_red"/>
+    </visual>
+  </link>
+  <joint name="red_marker_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="red_marker"/>
+    <origin xyz="1.400000 -1.400000 0.005" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Blue 标记 - 纯视觉地标，无碰撞 -->
+  <link name="blue_marker">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.100000" length="0.01"/></geometry>
+      <material name="waypoint_blue"/>
+    </visual>
+  </link>
+  <joint name="blue_marker_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="blue_marker"/>
+    <origin xyz="0.200000 1.400000 0.005" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Orange 标记 - 纯视觉地标，无碰撞 -->
+  <link name="orange_marker">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.100000" length="0.01"/></geometry>
+      <material name="waypoint_orange"/>
+    </visual>
+  </link>
+  <joint name="orange_marker_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="orange_marker"/>
+    <origin xyz="-1.400000 -0.200000 0.005" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Purple 标记 - 纯视觉地标，无碰撞 -->
+  <link name="purple_marker">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.100000" length="0.01"/></geometry>
+      <material name="waypoint_purple"/>
+    </visual>
+  </link>
+  <joint name="purple_marker_joint" type="fixed">
+    <parent link="ground"/>
+    <child link="purple_marker"/>
+    <origin xyz="0.600000 0.600000 0.005" rpy="0 0 0"/>
+  </joint>
+
+</robot>
